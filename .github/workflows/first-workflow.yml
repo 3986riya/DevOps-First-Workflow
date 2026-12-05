@@ -1,0 +1,23 @@
+name: My First GitHub Workflow
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  first-job:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Welcome Message
+        run: echo "Welcome to my first GitHub Actions workflow!"
+
+      - name: Display Project Name
+        env:
+          PROJECT_NAME: ${{ vars.PROJECT_NAME }}
+        run: echo "Project Name - $PROJECT_NAME"
+
+      - name: Completion Message
+        run: echo "Workflow completed successfully!"
